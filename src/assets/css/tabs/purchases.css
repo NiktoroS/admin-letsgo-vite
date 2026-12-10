@@ -1,0 +1,230 @@
+.purchase-workspace {
+  --buy-ink: #25202d;
+  --buy-muted: #665c73;
+  --buy-line: #eeeaf2;
+  --buy-accent: var(--purple);
+  display: grid;
+  align-items: start;
+  gap: 18px;
+  min-width: 0;
+  color: var(--buy-ink);
+}
+
+.purchase-register,
+.purchase-account,
+.purchase-detail {
+  min-width: 0;
+  border: 1px solid var(--buy-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(48, 22, 82, 0.04);
+}
+
+.purchase-register__header,
+.purchase-account__heading,
+.purchase-detail__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.purchase-register__header { padding: 20px 24px 14px; }
+.purchase-account,
+.purchase-detail { padding: 20px 24px; }
+.purchase-register h2,
+.purchase-account h2,
+.purchase-detail h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+
+.purchase-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border: 1px solid #e6dfed;
+  border-radius: 10px;
+  padding: 5px 12px;
+  background: #fff;
+  color: var(--buy-accent);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.purchase-button:hover { background: #f7f2fc; }
+.purchase-button.is-primary { border-color: var(--buy-accent); background: var(--buy-accent); color: #fff; }
+.purchase-button.is-primary:hover { background: #351c5d; }
+.purchase-button:disabled { opacity: 0.65; cursor: wait; }
+
+.purchase-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  padding: 0 24px 19px;
+}
+
+.purchase-toolbar label,
+.purchase-direction {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--buy-muted);
+}
+
+.purchase-toolbar__value { flex: 1 1 200px; }
+.purchase-toolbar > .purchase-button { min-height: var(--ui-control-height); }
+.purchase-toolbar input,
+.purchase-toolbar select,
+.purchase-direction select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ui-control-height);
+  padding-block: 8px;
+  padding-inline-start: var(--ui-control-inset);
+  border: 1px solid #ded6e8;
+  border-radius: 10px;
+  background-color: #fff;
+  color: var(--buy-ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.purchase-toolbar input { padding-inline-end: var(--ui-control-inset); }
+
+.purchase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 3px;
+  margin: 0 24px 16px;
+  max-width: max-content;
+  border-radius: 12px;
+  background: #f4f0f8;
+}
+
+.purchase-tabs button {
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--buy-muted);
+  cursor: pointer;
+}
+
+.purchase-tabs button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--buy-accent);
+  box-shadow: 0 1px 4px rgba(48, 22, 82, .1);
+}
+
+.purchase-direction { max-width: 190px; margin: 0 24px 16px; }
+.purchase-table-scroll { overflow-x: auto; }
+.purchase-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.purchase-table thead { background: #faf8fc; color: var(--buy-muted); }
+.purchase-table th { font-size: 12px; font-weight: 800; }
+.purchase-table :is(th, td) { padding: 10px 12px; border-top: 1px solid var(--buy-line); }
+.purchase-table :is(th, td):first-child { padding-left: 24px; }
+.purchase-table :is(th, td):last-child { padding-right: 24px; }
+.purchase-table td { min-width: 90px; overflow-wrap: anywhere; }
+.purchase-table td[data-currency] { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 800; }
+.purchase-table tbody tr:hover { background: #fdfbff; }
+.purchase-table tbody tr[data-selected] { background: #f7f2fc; }
+
+.purchase-link,
+.purchase-pick {
+  color: var(--buy-accent);
+  font-size: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.purchase-pick {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.purchase-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1edf5;
+  color: #61516e;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.purchase-badge[data-status="succeeded"],
+.purchase-badge[data-status="accepted"],
+.purchase-badge[data-status="active"] { background: #e8f5eb; color: #245332; }
+.purchase-badge[data-status="failed"],
+.purchase-badge[data-status="rejected"] { background: #ffedf0; color: #872e40; }
+.purchase-badge[data-status="pending"],
+.purchase-badge[data-status="waiting_for_capture"] { background: #fff2d5; color: #694200; }
+
+.purchase-notice:not(:empty),
+.purchase-pager {
+  padding: 12px 24px;
+  color: var(--buy-muted);
+  font-size: 13px;
+}
+.purchase-pager { border-top: 1px solid var(--buy-line); }
+.purchase-account__name { overflow-wrap: anywhere; }
+.purchase-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.purchase-facts dt { color: var(--buy-muted); font-size: 12px; font-weight: 800; }
+.purchase-facts dd { margin: 2px 0 0; overflow-wrap: anywhere; font-weight: 800; }
+
+.purchase-service-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.purchase-service {
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: #f7f3fb;
+  color: #58367d;
+  font-size: 12px;
+  font-weight: 800;
+}
+.purchase-detail__meta { margin: 7px 0 0; color: var(--buy-muted); font-size: 13px; overflow-wrap: anywhere; }
+.purchase-error { color: #8f2e42; }
+
+.purchase-workspace :is(a, button, input, select):focus-visible {
+  outline: 2px solid #7953ab;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1000px) {
+  .purchase-register__header, .purchase-toolbar, .purchase-account, .purchase-detail,
+  .purchase-notice:not(:empty), .purchase-pager { padding-left: 15px; padding-right: 15px; }
+  .purchase-tabs, .purchase-direction { margin-left: 15px; }
+  .purchase-table :is(th, td):first-child { padding-left: 15px; }
+  .purchase-table :is(th, td):last-child { padding-right: 15px; }
+}
+
+@media (max-width: 580px) {
+  .purchase-toolbar > label { flex-basis: 100%; }
+  .purchase-toolbar > .purchase-button { flex: 1 1 auto; }
+}

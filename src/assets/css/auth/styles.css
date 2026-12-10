@@ -1,0 +1,713 @@
+/* =========================================================
+   Base
+========================================================= */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+  color: #1a1a1a;
+  background: #ffffff;
+  letter-spacing: 0.2px;
+}
+/* =========================================================
+   Autofill (убираем браузерную "синеву")
+========================================================= */
+.text-input:-webkit-autofill,
+.text-input:-webkit-autofill:hover,
+.text-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #212121;
+  caret-color: #212121;
+  box-shadow: 0 0 0 1000px #fafafa inset;
+  -webkit-box-shadow: 0 0 0 1000px #fafafa inset;
+  border-radius: inherit;
+}
+
+/* autofill + focus (чтобы совпадало с твоим focus-цветом) */
+.input-with-icon:focus-within .text-input:-webkit-autofill,
+.input-with-icon:focus-within .text-input:-webkit-autofill:hover,
+.input-with-icon:focus-within .text-input:-webkit-autofill:active {
+  box-shadow: 0 0 0 1000px rgba(74, 0, 109, 0.14) inset;
+  -webkit-box-shadow: 0 0 0 1000px rgba(74, 0, 109, 0.14) inset;
+}
+/* =========================================================
+   Layout
+========================================================= */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+}
+
+.auth-left-panel {
+  width: 400px;
+  background: #472483;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-left-panel-image {
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+}
+
+.auth-right-panel {
+  position: relative;
+  min-height: 100vh;
+  flex: 1;
+}
+
+.auth-right-main {
+  min-height: 100vh; /* центр относительно viewport */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative; /* важно для overlay */
+}
+
+/* =========================================================
+   Shared blocks widths
+========================================================= */
+.login-block,
+.reset-block,
+.flow-center {
+  min-width: 380px;
+  max-width: 382px;
+}
+
+.auth-form-view {
+  width: 26.4rem;
+  max-width: 100%;
+}
+
+.status-center {
+  width: 430px;
+  max-width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* =========================================================
+   Typography (titles/subtitles)
+========================================================= */
+.login-title,
+.auth-title {
+  margin: 0 0 32px 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 160%;
+  color: #1a1a1a;
+}
+
+.reset-title,
+.flow-title,
+.status-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.6;
+  text-align: center;
+  font-weight: 700;
+  color: #212121;
+}
+
+.flow-title {
+  margin: 0 0 32px 0;
+  line-height: 160%;
+}
+
+.reset-subtitle,
+.flow-subtitle,
+.status-subtitle {
+  color: #8a8a8a;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.reset-subtitle {
+  margin: 32px 0;
+  line-height: 1.5;
+  color: #6f6f6f;
+}
+
+.flow-subtitle {
+  margin: 0 0 32px 0;
+}
+
+.status-subtitle {
+  margin: 0;
+  line-height: 1.6;
+  color: #616161;
+}
+
+.status-subtitle--pending {
+  margin-bottom: 8px;
+}
+
+/* =========================================================
+   Forms
+========================================================= */
+.login-form,
+.auth-form,
+.reset-form,
+.flow-form {
+  display: block;
+}
+
+.reset-form,
+.flow-form {
+  text-align: left;
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+.form-field:last-of-type {
+  margin-bottom: 32px;
+}
+
+.form-label {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #2b2b2b;
+}
+
+/* =========================================================
+   Inputs
+========================================================= */
+.input-with-icon {
+  position: relative;
+  width: 100%;
+  height: 56px;
+  border-radius: 10px;
+  border: 2px solid #fafafa;
+  background: #fafafa;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.input-with-icon:focus-within {
+  border-color: #472483;
+  background: rgba(71, 36, 131, 0.2);
+}
+
+
+.input-left-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 25px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.input-left-icon img {
+  display: block;
+}
+.text-input {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 16px 0 56px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: normal;
+  color: #212121;
+  border-radius: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.text-input::placeholder {
+  color: #9e9e9e;
+  font-weight: 400;
+  line-height: normal;
+  opacity: 1;
+}
+.text-input-password {
+  padding-right: 56px;
+}
+
+/* input без иконки слева */
+.input-no-icon .text-input {
+  padding-left: 18px;
+}
+
+/* =========================================================
+   Password toggle
+========================================================= */
+.password-visibility-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: #472483;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.password-visibility-toggle:focus {
+  outline: none;
+}
+
+/* убрали “квадрат” при клике/фокусе */
+.input-with-icon:focus-within .password-visibility-toggle {
+  border-color: transparent;
+  background: transparent;
+}
+
+.password-visibility-toggle .eye-icon-hide {
+  display: none;
+}
+
+/* =========================================================
+   Links (forgot / switch view)
+========================================================= */
+.forgot-password-row {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forgot-password-link,
+.create-account-link,
+.switch-view-link {
+  color: #212121;
+  font-weight: 700;
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.forgot-password-link {
+  font-size: 14px;
+  color: #2b2b2b;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  line-height: 160%;
+}
+
+.forgot-password-link:hover,
+.create-account-link:hover,
+.switch-view-link:hover {
+  text-decoration: underline;
+}
+
+.switch-view-row,
+.auth-access-note {
+  margin: 0 0 32px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #8a8a8a;
+  text-align: center;
+}
+
+.create-account-row {
+  text-align: center;
+  font-size: 14px;
+  margin: 0;
+  color: #2b2b2b;
+}
+
+/* =========================================================
+   Buttons
+========================================================= */
+.login-submit-button,
+.primary-action-button,
+.flow-button {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.login-submit-button,
+.primary-action-button {
+  background: #a391c1;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.login-form .primary-action-button,
+#registerView .primary-action-button {
+  margin-bottom: 36px;
+}
+
+.primary-action-button.is-active,
+.login-submit-button.is-active {
+  background: #472483;
+}
+
+.flow-button {
+  background: #472483;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* hover/active */
+.login-submit-button:hover,
+.primary-action-button:hover,
+.flow-button:hover {
+  filter: brightness(0.98);
+}
+
+.login-submit-button:active,
+.primary-action-button:active,
+.flow-button:active {
+  filter: brightness(0.95);
+}
+
+/* Disabled state (некликабельно + cursor) */
+.login-submit-button:disabled,
+.primary-action-button:disabled,
+.flow-button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: none;
+}
+
+#resetView .flow-button,
+#profileFillView .flow-button {
+  background: #a391c1;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#resetView .flow-button.is-active,
+#profileFillView .flow-button.is-active {
+  background: #472483;
+}
+
+.flow-button--confirmed {
+  background: #472483;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* =========================================================
+   Alerts
+========================================================= */
+.alert-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdeceb;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 8px;
+}
+
+.alert-error__icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ff5a5a;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.alert-error__img {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.alert-error__text {
+  color: #e05555;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Overlay pages (Reset / Flow / Status)
+========================================================= */
+.flow-page,
+.status-page {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-page {
+  padding: 24px;
+}
+
+.flow-nav-back,
+.flow-nav-close {
+  position: absolute;
+  top: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid #eeeeee;
+  background: #fff;
+  box-shadow: 0 4px 30px rgba(4, 6, 15, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  padding: 0;
+}
+
+.flow-nav-back {
+  left: 32px;
+}
+
+.flow-nav-close {
+  right: 32px;
+}
+
+.flow-nav-back:hover,
+.flow-nav-close:hover {
+  filter: brightness(0.98);
+}
+
+.status-stack {
+  width: 100%;
+  max-width: 382px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.status-stack--pending .status-title {
+  max-width: 274px;
+}
+
+.status-stack--confirmed .status-title {
+  max-width: 340px;
+}
+
+.status-stack--not-confirmed .status-title {
+  max-width: 100%;
+}
+
+.status-stack .flow-button {
+  max-width: 382px;
+}
+
+.status-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 97px;
+  width: 100%;
+}
+
+.form-field--profile {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.form-field--profile:last-of-type {
+  margin-bottom: 32px;
+}
+
+.auth-page--no-footer .auth-footer {
+  display: none;
+}
+
+/* =========================================================
+   Status "not confirmed" pill
+========================================================= */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 382px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(254, 51, 35, 0.08);
+  box-sizing: border-box;
+}
+
+.status-pill__icon {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.status-pill__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ff5a5a;
+  flex: 0 0 auto;
+}
+
+.status-pill__text {
+  flex: 1;
+  color: #f75555;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  text-align: left;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   Footer
+========================================================= */
+.auth-footer {
+  height: 102px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.auth-footer-text {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7077;
+  text-align: center;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.auth-footer-link {
+  color: #212121;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   Utilities
+========================================================= */
+.is-hidden {
+  display: none !important;
+}
+
+
+
+/* Loading state */
+.login-submit-button.is-loading,
+.primary-action-button.is-loading,
+.flow-button.is-loading {
+  opacity: 0.85;
+  cursor: progress !important;
+}
+
+/* Чтобы текст не "скакал" при disabled */
+.login-submit-button.is-loading,
+.primary-action-button.is-loading,
+.flow-button.is-loading {
+  pointer-events: none;
+}
+
+/* =========================================================
+   Inline field errors (under inputs)
+========================================================= */
+.field-inline-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.field-inline-error.is-hidden {
+  display: none;
+}
+
+.field-inline-error__icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ff5a5a;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.field-inline-error__text {
+  color: #e05555;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+/* Input в состоянии ошибки */
+.text-input.is-field-error {
+  border-color: #ff5a5a !important;
+  outline-color: #ff5a5a !important;
+}

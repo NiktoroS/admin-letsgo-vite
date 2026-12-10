@@ -1,0 +1,439 @@
+.meet-admin {
+  --ui-btn-height: var(--ui-control-height);
+  --meet-ink: #231b30;
+  --meet-muted: #6e637a;
+  --meet-border: #e9e3ed;
+  --meet-wash: #f8f5fa;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--meet-ink);
+}
+
+.meet-admin__surface {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--white, #fff);
+  border: 1px solid var(--meet-border);
+  border-radius: 18px;
+}
+
+.meet-admin__filter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 24px;
+  align-items: end;
+}
+
+.meet-admin__field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.meet-admin__field--wide {
+  grid-column: span 2;
+}
+
+.meet-admin__field input,
+.meet-admin__field select,
+.meet-admin__field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ui-control-height);
+  padding-block: 8px;
+  padding-inline-start: var(--ui-control-inset);
+  border: 1px solid var(--meet-border);
+  border-radius: 10px;
+  background-color: var(--meet-wash);
+  color: var(--meet-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.meet-admin__field :is(input, textarea) {
+  padding-inline-end: var(--ui-control-inset);
+}
+
+.meet-admin__field textarea {
+  resize: vertical;
+}
+
+.meet-admin__field input:focus-visible,
+.meet-admin__field select:focus-visible,
+.meet-admin__field textarea:focus-visible,
+.meet-admin a:focus-visible,
+.meet-admin button:focus-visible {
+  outline: 2px solid var(--purple-text, #673ab3);
+  outline-offset: 2px;
+}
+
+.meet-admin__filter-actions,
+.meet-admin__hero-actions,
+.meet-admin__dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meet-admin__filter-actions {
+  grid-column: span 2;
+}
+
+.meet-admin__scroll {
+  overflow: auto;
+}
+
+.meet-admin [hidden] {
+  display: none;
+}
+
+.meet-admin__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.meet-admin__table th,
+.meet-admin__table td {
+  padding: 15px 17px;
+  border-bottom: 1px solid var(--meet-border);
+  vertical-align: middle;
+}
+
+.meet-admin__table th:first-child,
+.meet-admin__table td:first-child {
+  padding-inline-start: 24px;
+  width: 26%;
+}
+
+.meet-admin__table th:last-child,
+.meet-admin__table td:last-child {
+  padding-inline-end: 24px;
+}
+
+.meet-admin__table th {
+  color: var(--meet-muted);
+  background: var(--meet-wash);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.meet-admin__table td {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.meet-admin__table tbody tr:hover {
+  background: #fcfafd;
+}
+
+.meet-admin__secondary {
+  display: block;
+  color: var(--meet-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.meet-admin__table .meet-admin__secondary {
+  margin-top: 3px;
+}
+
+.meet-admin__link,
+.meet-admin__back {
+  color: var(--purple, #472483);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.meet-admin__link:hover,
+.meet-admin__back:hover {
+  text-decoration: underline;
+}
+
+.meet-admin__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 5px 2px;
+  font-size: 14px;
+}
+
+.meet-admin__person {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.meet-admin__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eee5fa;
+  color: #5d3a8b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.meet-admin__avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meet-admin__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.meet-admin__pill--positive {
+  color: #25624a;
+  background: #e9f5ee;
+}
+
+.meet-admin__pill--neutral {
+  color: #5e536b;
+  background: #f0ecf3;
+}
+
+.meet-admin__pill--critical {
+  color: #8e304d;
+  background: #fbeaf0;
+}
+
+.meet-admin__pill--accent {
+  color: #5d3a8b;
+  background: #eee5fa;
+}
+
+.meet-admin__feedback {
+  margin: 0;
+  color: var(--meet-muted);
+  padding: 18px 24px;
+  font-size: 14px;
+}
+
+.meet-admin__feedback:empty {
+  padding: 0;
+}
+
+.meet-admin__feedback--error,
+.meet-admin__dialog-error {
+  color: #8e304d;
+}
+
+.meet-admin__pager {
+  padding: 16px 24px;
+}
+
+.meet-admin__retry {
+  margin: 0 24px 18px;
+  justify-self: start;
+}
+
+.meet-admin__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.meet-admin__detail:empty {
+  display: none;
+}
+
+.meet-admin__hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  grid-column: 1 / -1;
+  gap: 16px;
+  padding: 26px;
+  background: linear-gradient(120deg, #fff 55%, #f7f1fb);
+  overflow-wrap: anywhere;
+}
+
+.meet-admin__title {
+  margin: 11px 0 6px;
+  font-size: clamp(23px, 3vw, 33px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.meet-admin__hero p {
+  margin: 0;
+}
+
+.meet-admin__section {
+  padding: 23px;
+}
+
+.meet-admin__section-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.meet-admin__fields {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.meet-admin__fields dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.meet-admin__people {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meet-admin__people li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.meet-admin__people li + li {
+  border-top: 1px solid var(--meet-border);
+}
+
+.meet-admin__external {
+  display: inline-block;
+  margin: 14px 12px 0 0;
+}
+
+.meet-admin__images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+}
+
+.meet-admin__images button {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--meet-wash);
+}
+
+.meet-admin__images img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.meet-admin__related {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+
+.meet-admin__dialog {
+  width: min(480px, calc(100% - 28px));
+  padding: 24px;
+  border: 1px solid var(--meet-border);
+  border-radius: 18px;
+  color: var(--meet-ink);
+}
+
+.meet-admin__dialog::backdrop {
+  background: rgb(28 14 43 / 55%);
+}
+
+.meet-admin__dialog h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.meet-admin__dialog-actions {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.meet-admin .meet-admin__danger {
+  background: #922e50;
+  color: white;
+  border-color: transparent;
+}
+
+.meet-admin .meet-admin__danger:hover {
+  background: #7f2443;
+}
+
+@container (max-width: 889px) {
+  .meet-admin__filter {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 675px) {
+  .meet-admin__filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meet-admin__filter-actions {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 830px) {
+  .meet-admin__detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 461px) {
+  .meet-admin__filter {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .meet-admin__field--wide {
+    grid-column: auto;
+  }
+
+  .meet-admin__filter-actions > button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 570px) {
+  .meet-admin__table {
+    min-width: 680px;
+  }
+
+  .meet-admin__hero,
+  .meet-admin__section {
+    padding: 16px;
+  }
+}

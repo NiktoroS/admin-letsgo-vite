@@ -1,0 +1,340 @@
+/* assets/css/tabs/staff.css */
+
+[data-staff-table] td:first-child strong { color: #292331; }
+
+@media (max-width: 680px) {
+  .admin-workspace__results [data-staff-table] { min-width: 0; display: block; }
+  [data-staff-table] thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  [data-staff-table] tbody { display: block; }
+  [data-staff-table] tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; gap: 10px; padding: 14px 16px;
+  }
+  [data-staff-table] tbody tr + tr { border-top: 1px solid var(--line); }
+  .admin-workspace__results [data-staff-table] tbody td {
+    padding: 0; height: auto; min-width: 0; border: 0; text-align: left; overflow-wrap: anywhere;
+  }
+  [data-staff-table] td:first-child { grid-column: 1 / -1; }
+  [data-staff-table] td[data-label]::before {
+    content: attr(data-label) / ""; display: block; font-size: 12px; color: #696075;
+  }
+  .admin-workspace__results [data-staff-table] td:last-child { justify-self: end; }
+}
+
+/* ===== Staff layout ===== */
+
+.staff {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 24px;
+}
+
+.staff-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.staff-card:has(#staffRequestsPanel:not([hidden]) > .staff-requests-empty:not([hidden])) {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.staff-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.staff-panel[hidden] {
+  display: none;
+}
+
+#staffEmployeesWrap.ui-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+#staffRequestsWrap.ui-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ===== Tabs ===== */
+
+#staffEmployeesTbody .ui-col-role,
+#staffEmployeesTbody .ui-col-task {
+  color: #616161;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.staff-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  cursor: pointer;
+  color: #9e9e9e;
+  border-bottom: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: normal;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.staff-tab.is-active {
+  color: var(--purple-text);
+  border-bottom-color: var(--purple);
+}
+
+.staff-badge {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  background: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+  color: #673ab3;
+  vertical-align: middle;
+}
+
+.staff-tab:nth-child(2).is-active .staff-badge {
+  border: 1px solid #472483;
+  background: #472483;
+  color: #fff;
+}
+
+/* ===== Panel top / filters ===== */
+
+.staff-panel-top {
+  padding: 16px 24px;
+  flex: 0 0 auto;
+}
+
+.staff-filters {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.staff-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.staff-filter-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== Top dropdowns (filters) ===== */
+
+.staff .dd {
+  position: relative;
+}
+
+.staff .dd-trigger {
+  height: 36px;
+  min-width: 80px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #e5e5e7;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #2a2a2a;
+}
+
+.staff .dd-ic {
+  display: block;
+  width: 14px;
+  height: 7px;
+  transition: transform 0.15s ease;
+}
+
+.staff .dd.is-open .dd-ic {
+  transform: rotate(180deg);
+}
+
+.staff .dd-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 20px 100px 0px #04060f14;
+  padding: 6px 2px;
+  z-index: 50;
+  display: none;
+}
+
+.staff .dd.is-open .dd-menu {
+  display: block;
+}
+
+.staff .dd-item {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 10px;
+  border-radius: 0;
+}
+
+.staff .dd-item:first-child {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.staff .dd-item:last-child {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.staff .dd-item:hover {
+  background: #f5f5f5;
+}
+
+.staff .dd-check {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+}
+
+.staff .dd-item.is-selected .dd-check {
+  opacity: 1;
+}
+
+.staff .dd-item:hover .dd-check {
+  opacity: 1;
+}
+
+/* ===== Requests empty (Заявок нет) ===== */
+
+.staff-requests-empty {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #9e9e9e;
+  letter-spacing: 0.2px;
+}
+
+#staffEmployeesEmpty {
+  padding: 20px 24px;
+}
+
+/* ===== Status pills (staff table) ===== */
+
+.staff .ui-status.is-rejected {
+  background: #f5f5f5;
+  color: #9e9e9e;
+}
+
+/* ===== Requests row actions ===== */
+
+.staff #staffRequestsWrap .ui-actions {
+  gap: 12px;
+}
+
+/* ===== Staff modal ===== */
+
+#staffModal .ui-modal__backdrop {
+  background: rgba(13, 18, 23, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+#staffModal.ui-modal--confirm .ui-modal__card {
+  width: 430px;
+  min-height: 372px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 60px rgba(4, 6, 15, 0.08);
+}
+
+#staffModal.ui-modal--confirm .ui-modal__header {
+  margin-bottom: 0;
+}
+
+#staffModal.ui-modal--role-task .ui-modal__card {
+  width: 430px;
+  min-height: 0;
+  padding: 24px;
+  box-shadow: 0 4px 60px rgba(4, 6, 15, 0.08);
+}
+
+#staffModal.ui-modal--role-task .ui-modal__header {
+  margin-bottom: 0;
+}
+
+#staffModal .ui-modal__content {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#staffModal .ui-modal__center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+#staffModal .ui-modal__actions {
+  margin-top: 0;
+}
+
+#staffModal .ui-modal__primary {
+  margin-top: 0;
+  width: 100%;
+  height: 50px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#staffModal.ui-modal--role-task .ui-modal__primary {
+  margin-top: 24px;
+}
+
+#staffModal .ui-modal__content .ui-modal__field:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #eee;
+}
+
+.staff-modal-error {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #f75555;
+  text-align: center;
+}
