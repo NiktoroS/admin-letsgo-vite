@@ -7,9 +7,10 @@ const isOpenProfile = ref("")
 const logoutModalHidden  = ref(true)
 const logout = () => {
   localStorage.removeItem("user")
-  if (router.currentRoute.value.path !== '/') {
-    router.push('/');
-  }
+  window.location.href = "/"
+  // if (router.currentRoute.value.path !== '/') {
+  //   router.push('/');
+  // }
 }
 </script>
 

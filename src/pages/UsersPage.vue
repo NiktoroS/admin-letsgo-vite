@@ -1,6 +1,6 @@
 <script setup>
+import { adminApiCall } from '../axios'
 import { onMounted, ref } from 'vue'
-import { adminApi } from '../axios'
 import { formatDate } from '../functions'
 import '../assets/css/tabs/users.css'
 
@@ -13,19 +13,12 @@ const items   = ref([]);
 const loading = ref(true);
 
 onMounted(async () => {
-  let response = { data: []};
-  try {
-    response = await adminApi.post("", {
-      data: {
-        action: "users.list",
-        limit: 25
-      }
-    });
-    items.value = response.data.result.items
-    loading.value = false
-  } catch (error) {
-    console.log("error", error);
-  }
+  const response = await adminApiCall({
+    action: "users.list",
+    limit: 25
+  })
+  items.value = response.items
+  loading.value = false
 })
 </script>
 
@@ -66,10 +59,10 @@ onMounted(async () => {
               <td class="users-col-name">
                 <div class="users-profile-identity">
                   <span class="users-row-avatar admin-photo-avatar" aria-hidden="true"></span>
-                  <a class="users-profile-link" :href="'/users/' + item.uid">
+                  <RouterLink class="users-profile-link" :to="'/user/' + item.uid">
                     <span class="users-row-name">{{ item.name }}</span>
                     <small class="user-row-type">Личная анкета</small>
-                  </a>
+                  </RouterLink>
                 </div>
               </td>
               <td class="ui-col-reg">{{ formatDate(item.createdAt) }}</td>

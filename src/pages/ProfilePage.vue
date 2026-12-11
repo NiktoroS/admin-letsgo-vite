@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { adminApi } from '../axios'
+import { adminApiCall } from '../axios'
 import { formatTime } from '../functions'
 
 const actions = {
@@ -20,19 +20,12 @@ const items   = ref([]);
 const loading = ref(true);
 
 onMounted(async () => {
-  let response = { data: []};
-  try {
-    response = await adminApi.post("", {
-      data: {
-        action: "audit.list",
-        cursor: null
-      }
-    });
-    items.value = response.data.result.items
-    loading.value = false
-  } catch (error) {
-    console.log("error", error);
-  }
+  const response = await adminApiCall({
+    action: "audit.list",
+    cursor: null
+  })
+  items.value = response.items
+  loading.value = false
 })
 </script>
 

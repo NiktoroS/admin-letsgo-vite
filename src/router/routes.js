@@ -15,6 +15,14 @@ const routes = [
     path: "/profile"
   },
   {
+    component: () => import("../pages/UserPage.vue"),
+    meta: { 
+      icon: "material-symbols:user"
+    },
+    name: "Пользователь",
+    path: "/user/:uid"
+  },
+  {
     children: [
       {
         component: () => import("../pages/UsersPage.vue"),

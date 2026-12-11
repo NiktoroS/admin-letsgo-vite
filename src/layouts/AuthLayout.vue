@@ -48,7 +48,7 @@ const submitPost = async () => {
       throw new Error("Ваша роль не super_admin");
     }
     localStorage.setItem("user", JSON.stringify(user))
-    window.location.href = "/profile"
+    window.location.href = "/staff"
   } catch (err) {
     error.value = err.response?.data?.message || err.message
     console.error('Error:', error.value)
